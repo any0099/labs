@@ -7,7 +7,7 @@
 ### Скриншот DevTools (вкладка Console).
 ![DevTools](screenshots/screen1.png)
 
-## Задание со звёздочкой
+## Доп.Задание*
 
 ### Цель промпта
 
