@@ -25,6 +25,7 @@
     <nav class="tabs" aria-label="Разделы личного кабинета">
       <button type="button" class="tab-button is-active" data-target="#tab-profile" aria-controls="tab-profile" aria-pressed="true">Профиль</button>
       <button type="button" class="tab-button" data-target="#tab-grades" aria-controls="tab-grades" aria-pressed="false">Оценки</button>
+      <button type="button" class="tab-button" data-target="#tab-about" aria-controls="tab-about" aria-pressed="false">О себе</button>
     </nav>
 
     <section id="tab-profile" class="tab-panel" aria-label="Профиль">
@@ -61,6 +62,12 @@
     <section id="tab-grades" class="tab-panel is-hidden grades-card" aria-labelledby="grades-title">
       <h2 id="grades-title">Оценки</h2>
       <ul id="grades-list"></ul>
+    </section>
+
+    <section id="tab-about" class="tab-panel is-hidden grades-card" aria-labelledby="about-title">
+      <h2 id="about-title">О себе</h2>
+      <p>Меня зовут Иван Иванов. Я учусь на втором курсе в группе ИСТ-201.</p>
+      <p>Изучаю проектирование интерфейсов, базы данных и математику.</p>
     </section>
   </main>
 

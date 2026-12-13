@@ -1,5 +1,5 @@
 function validateLogin(login, password) {
-  if (login === "" || password === "") {
+  if (!login.trim() || !password.trim()) {
     return "Заполните оба поля";
   }
 
@@ -32,11 +32,32 @@ const form = document.querySelector(".login-form");
 const message = document.querySelector("#login-message");
 
 if (form && message) {
+  const loginInput = form.querySelector("#login");
+  const passwordInput = form.querySelector("#pwd");
+  const fields = [loginInput, passwordInput];
+
+  function markEmpty(field) {
+    field.setAttribute("aria-invalid", String(!field.value.trim()));
+  }
+
+  fields.forEach(field => {
+    field.addEventListener("input", () => {
+      if (field.hasAttribute("aria-invalid")) {
+        markEmpty(field);
+      }
+      const hasEmptyField = fields.some(item => item.getAttribute("aria-invalid") === "true");
+      message.textContent = hasEmptyField ? "Заполните оба поля" : "";
+      message.classList.remove("message--success");
+      message.classList.toggle("message--error", hasEmptyField);
+    });
+  });
+
   form.addEventListener("submit", event => {
     event.preventDefault();
+    fields.forEach(markEmpty);
 
-    const login = document.querySelector("#login").value;
-    const password = document.querySelector("#pwd").value;
+    const login = loginInput.value;
+    const password = passwordInput.value;
     const isSuccess = login === "ivanov" && password === "student123";
 
     message.textContent = validateLogin(login, password);

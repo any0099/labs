@@ -96,6 +96,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   color: var(--color-text);
   background: var(--color-surface);
 }
+.form-field input[aria-invalid="true"] { border: 2px solid #c62828; }
 .checkbox-label { display: flex; align-items: center; gap: 10px; min-height: 32px; cursor: pointer; }
 .checkbox-label input { flex-shrink: 0; width: 18px; height: 18px; margin: 0; accent-color: var(--color-primary); }
 button {
